@@ -213,6 +213,7 @@
                 <div class="nav-section">Sistem</div>
                 <li><a href="{{ route('admin.pengaturan.index') }}" class="nav-link {{ request()->routeIs('admin.pengaturan.*') ? 'active' : '' }}"><i class="bi bi-gear me-2"></i> Pengaturan Sekolah</a></li>
                 <li><a href="{{ route('admin.password.edit') }}" class="nav-link {{ request()->routeIs('admin.password.*') ? 'active' : '' }}"><i class="bi bi-key me-2"></i> Ganti Password</a></li>
+                <li><a href="{{ route('admin.database.index') }}" class="nav-link {{ request()->routeIs('admin.database.*') ? 'active' : '' }}"><i class="bi bi-database me-2"></i> Kelola Database</a></li>
             @else
                 <div class="nav-section">Menu Guru</div>
                 <li><a href="{{ route('guru.nilai.index') }}" class="nav-link {{ request()->routeIs('guru.nilai.*') ? 'active' : '' }}"><i class="bi bi-pencil-square me-2"></i> Input Nilai</a></li>

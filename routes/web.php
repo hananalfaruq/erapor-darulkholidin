@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\ImportNilaiController;
 use App\Http\Controllers\Admin\CetakNilaiController;
 use App\Http\Controllers\Admin\CekPenilaianController;
 use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\DatabaseController;
 use App\Http\Controllers\Guru\NilaiController;
 use App\Http\Controllers\Guru\StatusPenilaianController;
 use App\Http\Controllers\Guru\AbsensiController;
@@ -94,6 +95,13 @@ Route::middleware(['auth', 'academic'])->group(function () {
         Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
         Route::get('/ganti-password', [PengaturanController::class, 'editPassword'])->name('password.edit');
         Route::put('/ganti-password', [PengaturanController::class, 'updatePassword'])->name('password.update');
+
+        // 11. Kelola Database (Ekspor / Impor Backup)
+        Route::get('/database', [DatabaseController::class, 'index'])->name('database.index');
+        Route::get('/database/export', [DatabaseController::class, 'export'])->name('database.export');
+        Route::post('/database/import', [DatabaseController::class, 'import'])->name('database.import');
+        Route::get('/database/download/{filename}', [DatabaseController::class, 'download'])->name('database.download');
+        Route::delete('/database/{filename}', [DatabaseController::class, 'destroy'])->name('database.destroy');
     });
 
     // ==========================================
